@@ -4,6 +4,8 @@
 
 一款专为**高效背诵、长段落记忆与渐进式提示**设计的 Anki 笔记模板。去除了花哨的干扰，采用清爽的居中卡片布局、流畅的滑入动效，并原生支持深色模式与移动端深度优化，非常适合用来背诵方歌、古文、医学条文等。
 
+本模板的设计灵感来源于 [Leaflyer](https://www.lofter.com/lpost/4798b6_de8a0c1)，代码为独立实现。
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/1bfdf55b-3eee-4a22-89b9-415849094408" width="300" alt="Light Mode">
   &nbsp;&nbsp;&nbsp;&nbsp;
