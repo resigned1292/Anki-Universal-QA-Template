@@ -1,0 +1,41 @@
+<div class="card-wrap">
+  <div class="block x-block">
+    <div class="block-head">
+      <span class="dot x-dot"></span>
+      <span class="block-label x-color">{{#Tags}}{{Tags}}{{/Tags}}{{^Tags}}问题{{/Tags}}</span>
+      <span class="head-time"></span>
+    </div>
+    <div class="block-body q-text">{{问题}}</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.head-time');
+  if (!els.length) return;
+  var d = new Date();
+  var hh = ('0' + d.getHours()).slice(-2);
+  var mm = ('0' + d.getMinutes()).slice(-2);
+  for (var i = 0; i < els.length; i++) els[i].textContent = hh + ':' + mm;
+})();
+</script><div class="card-wrap">
+  <div class="block x-block">
+    <div class="block-head">
+      <span class="dot x-dot"></span>
+      <span class="block-label x-color">{{#Tags}}{{Tags}}{{/Tags}}{{^Tags}}问题{{/Tags}}</span>
+      <span class="head-time"></span>
+    </div>
+    <div class="block-body q-text">{{问题}}</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.head-time');
+  if (!els.length) return;
+  var d = new Date();
+  var hh = ('0' + d.getHours()).slice(-2);
+  var mm = ('0' + d.getMinutes()).slice(-2);
+  for (var i = 0; i < els.length; i++) els[i].textContent = hh + ':' + mm;
+})();
+</script>

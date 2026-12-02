@@ -1,0 +1,108 @@
+{{FrontSide}}
+
+<div class="card-wrap">
+
+  {{#答案}}
+  <hr class="divider">
+  <div class="block x-block slide">
+    <div class="block-head">
+      <span class="dot x-dot"></span>
+      <span class="block-label x-color">答案</span>
+    </div>
+    <div class="block-body">{{答案}}</div>
+  </div>
+  {{/答案}}
+
+  {{#笔记}}
+  <div class="block y-block slide">
+    <div class="block-head">
+      <span class="dot y-dot"></span>
+      <span class="block-label y-color">笔记</span>
+    </div>
+    <div class="block-body">{{笔记}}</div>
+  </div>
+  {{/笔记}}
+
+  {{#相关知识}}
+  <div class="block z-block slide">
+    <div class="block-head">
+      <span class="dot z-dot"></span>
+      <span class="block-label z-color">相关知识</span>
+    </div>
+    <div class="block-body related-cloze">{{相关知识}}</div>
+  </div>
+  {{/相关知识}}
+
+</div>
+
+<script>
+(function () {
+  var times = document.querySelectorAll('.head-time');
+  if (times.length) {
+    var d = new Date();
+    var hh = ('0' + d.getHours()).slice(-2);
+    var mm = ('0' + d.getMinutes()).slice(-2);
+    for (var i = 0; i < times.length; i++) {
+      if (!times[i].textContent) times[i].textContent = hh + ':' + mm;
+    }
+  }
+
+  var slides = document.querySelectorAll('.slide');
+  for (var j = 0; j < slides.length; j++) {
+    slides[j].style.animationDelay = (j * 0.08) + 's';
+  }
+
+  var el = document.querySelector('.related-cloze');
+  if (!el) return;
+
+  var raw = (el.innerText || el.textContent || '').replace(/\r/g, '');
+  var lines = raw.split('\n');
+  el.innerHTML = '';
+
+  for (var k = 0; k < lines.length; k++) {
+    var line = lines[k];
+    if (!line.trim()) continue;
+
+    var m = line.match(/^([^：:]+)([：:])([\s\S]*)$/);
+    var row = document.createElement('div');
+    row.className = 'kw-line';
+
+    if (m) {
+      var term = document.createElement('span');
+      term.className = 'kw-term';
+      term.textContent = m[1] + m[2];
+
+      var ans = document.createElement('span');
+      ans.className = 'kw-ans';
+      ans.dataset.full = m[3];
+      ans.textContent = '答案';
+      ans.setAttribute('role', 'button');
+      ans.setAttribute('tabindex', '0');
+
+      row.appendChild(term);
+      row.appendChild(ans);
+    } else {
+      row.textContent = line;
+    }
+    el.appendChild(row);
+  }
+
+  function reveal(t) {
+    if (!t || t.classList.contains('revealed')) return;
+    t.textContent = t.dataset.full;
+    t.classList.add('revealed');
+  }
+
+  el.addEventListener('click', function (e) {
+    reveal(e.target.closest('.kw-ans'));
+  });
+
+  el.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target.closest('.kw-ans');
+    if (!t) return;
+    e.preventDefault();
+    reveal(t);
+  });
+})();
+</script>

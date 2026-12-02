@@ -1,0 +1,260 @@
+/* ---------- 可选自定义字体（没有文件会自动回退系统字体） ---------- */
+@font-face {
+  font-family: times;
+  src: url("_times.ttf");
+  font-display: swap;
+}
+
+/* ---------- 根变量与全局 ---------- */
+.card {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --fg: #1c1f24;
+  --fg-soft: #4b5259;
+  --muted: #8a9098;
+  --border: #e9e5df;
+  --x: #ec6c4f;
+  --y: #338eca;
+  --z: #4c991b;
+  --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
+  --radius: 12px;
+
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+               "Source Han Sans SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--fg);
+  background: var(--bg);
+  padding: 16px 14px 24px;
+  box-sizing: border-box;
+  text-align: left;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- 深色模式 ---------- */
+.nightMode .card,
+.nightMode.card,
+body.night_mode .card {
+  --bg: #1b1d21;
+  --surface: #23262b;
+  --fg: #e6e8eb;
+  --fg-soft: #b4b9c0;
+  --muted: #7c828b;
+  --border: #2d3137;
+  --x: #f08a70;
+  --y: #6cb4e8;
+  --z: #7fc750;
+  --shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ---------- 容器 ---------- */
+.card-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- 内容块：统一背景 ---------- */
+.block {
+  --block-color: var(--muted);
+  padding: 12px 16px 14px;
+  border-left: 3px solid var(--block-color);
+  background: var(--surface); /* 统一白底/深色底 */
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.block:last-child { margin-bottom: 0; }
+
+/* 只保留左侧线条颜色区分 */
+.x-block { --block-color: var(--x); }
+.y-block { --block-color: var(--y); }
+.z-block { --block-color: var(--z); }
+
+/* ---------- 块头部 ---------- */
+.block-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  min-height: 22px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.x-dot { background: var(--x); }
+.y-dot { background: var(--y); }
+.z-dot { background: var(--z); }
+
+.block-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.x-color { color: var(--x); }
+.y-color { color: var(--y); }
+.z-color { color: var(--z); }
+
+.head-time {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  font-family: times, "TimesCustom", "Times New Roman", serif; 
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+/* ---------- 块内容：电脑端字号改为 20px ---------- */
+.block-body {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap; 
+}
+
+.q-text {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.block-body > :first-child { margin-top: 0; }
+.block-body > :last-child { margin-bottom: 0; }
+
+.block-body p { margin: 0 0 .8em; }
+.block-body ul,
+.block-body ol { margin: 0 0 .8em; padding-left: 1.3em; }
+.block-body li { margin: 2px 0; }
+
+/* ---------- 分隔线 ---------- */
+hr.divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide {
+  animation: slideUp .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide { animation: none; }
+}
+
+/* ---------- 相关知识：点击展开 ---------- */
+.related-cloze .kw-line {
+  margin: 2px 0;
+  line-height: 1.6;
+}
+
+.kw-term {
+  color: var(--fg-soft);
+}
+
+.kw-ans {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 10px;
+  font-size: .9em;
+  font-weight: 600;
+  color: var(--z);
+  background: var(--surface);
+  border: 1px dashed var(--z);
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background .2s, color .2s;
+}
+.kw-ans:hover {
+  background: var(--z);
+  color: #fff;
+}
+.kw-ans:focus-visible {
+  outline: 2px solid var(--z);
+  outline-offset: 2px;
+}
+
+.kw-ans.revealed {
+  cursor: default;
+  padding: 0;
+  margin-left: 2px;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  font-weight: 400;
+  animation: kwFade .35s ease;
+}
+
+@keyframes kwFade {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 其他 ---------- */
+.hint { color: var(--fg-soft); }
+
+a { color: var(--y); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; vertical-align: middle; }
+
+u {
+  text-decoration: none;
+  background: rgba(236, 108, 79, .18);
+  border-bottom: 2px solid var(--x);
+  padding: 0 1px;
+}
+
+.nightMode u,
+body.night_mode u {
+  background: rgba(240, 138, 112, .22);
+  border-bottom-color: var(--x);
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 10px 0;
+}
+
+/* ========================================================= */
+/* ⬇️ 手机屏幕专属适配：确保 20px 字号下，16字长句不折行 ⬇️ */
+/* ========================================================= */
+@media (max-width: 480px) {
+  .card {
+    padding: 10px 0px 20px; 
+  }
+  .card-wrap {
+    padding: 0 4px; 
+  }
+  .block {
+    padding: 8px 6px 10px 8px; 
+    border-radius: 0 8px 8px 0;
+  }
+  .block-body {
+    font-size: 20px; 
+    line-height: 1.6;
+    /* letter-spacing: -0.5px; */ 
+  }
+}
